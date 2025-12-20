@@ -23,7 +23,9 @@ app.post('/v2/messages', jwt({ secret: JWT_SECRET }), async (c) => {
   messageHeaders.set(
     'to',
     btoa(
-      `${data.to}`.endsWith('@g.us') || `${data.to}`.endsWith('@s.whatsapp.net')
+      `${data.to}`.endsWith('@g.us') ||
+        `${data.to}`.endsWith('@s.whatsapp.net') ||
+        `${data.to}`.endsWith('@lid')
         ? data.to
         : `${data.to}@s.whatsapp.net`,
     ),
